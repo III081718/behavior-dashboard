@@ -34,6 +34,99 @@ SHORT = {
     "熟悉偏差/重复交易": "熟悉偏差",
 }
 
+# 投资名人堂：把 4 个账户的行为风格类比成知名投资者/机构
+# 仅用于课程展示的趣味类比：比的是“行为模式”，不是收益率或能力。
+HALL = {
+    "D": {
+        "initials": "WB",
+        "title": "迷你伯克希尔",
+        "mirror": "沃伦·巴菲特 × 查理·芒格",
+        "mirror_sub": "伯克希尔搭档 · 低换手 · 能力圈 · 拿得住",
+        "tags": ["换手 0.23x", "稳健偏好 93.5", "唯一正收益"],
+        "quote": "“别人贪婪时我恐惧，别人恐惧时我贪婪。”——巴菲特",
+        "extra": "另一面：芒格式等待——“赚大钱不靠买卖，靠等待。”",
+        "like": [
+            "换手 0.23x 全组最低，只做 7 笔；拿住中国银行（14,000 股）和美的集团（400 股）。",
+            "稳健偏好 93.5、FOMO 0、锚定 0：不追热点，也不越跌越买。",
+            "唯一正收益 +1.84%，只碰银行、家电、封测这类看得懂的大蓝筹。",
+        ],
+        "gap": "巴菲特买的是“看懂的公司”；D 一部分卖出理由是“GPT 午间建议再减”“第二天很可能跌”——还停留在消息面，不是能力圈。",
+        "rx": [
+            "把“少动”升级成“看懂再动”：每只持仓写一张卡——买入逻辑、估值锚、卖出条件（公司变坏 / 太贵 / 逻辑破了），别让 GPT 和“明天可能跌”替你扣扳机。",
+            "试仓可以变正仓，但要有依据：美的 400 股更像“感受市场”；逻辑够硬就按计划加，不够硬就别用仓位凑数。",
+            "把不交易变成纪律：设固定检查日（比如每周只看一次），你的优势是坐得住，别被高频信息拉进交易节奏。",
+        ],
+        "table_extra": "另一面：芒格式等待",
+        "table_rx": "写清买入逻辑与卖出条件，别让 GPT 替你扣扳机。",
+    },
+    "A": {
+        "initials": "PL",
+        "title": "生活选股侦察兵",
+        "mirror": "彼得·林奇",
+        "mirror_sub": "富达麦哲伦基金经理 · 从生活里选股 · 勤奋调研",
+        "tags": ["换手 1.72x", "熟悉偏差 91.2", "31 笔"],
+        "quote": "“买你了解的，了解你买的。”——彼得·林奇",
+        "extra": "另一面镜子：比尔·米勒——逆势加仓的价值投资者，但人家有深度研究护体。",
+        "like": [
+            "茅台、格力、云南白药、中国银行、比亚迪：11 只股票大多是“生活里见过”的白马（熟悉偏差 91.2）。",
+            "31 笔交易、1.72x 换手，愿意为研究素材试错，也愿意在白马之间切换。",
+            "组合里既有稳健银行，也有消费、医药、制造，选股域很像林奇的“日常观察清单”。",
+        ],
+        "gap": "林奇做足功课后长期持有赢家；A 拿茅台 7 天就亏着卖（-5,566），格力 12 天赚 +2,890 就走，比亚迪、澳柯玛下跌后还补仓摊薄（锚定 40.8）。“买熟悉的”不等于“买懂了”。",
+        "rx": [
+            "“熟悉”过一道质检：买之前写三行——它靠什么赚钱？现在贵不贵？什么情况我会卖？熟悉度 91 分只说明你认识它，不说明它便宜。",
+            "补仓前做“反向三问”：基本面变了吗？只是价格跌了？如果今天空仓我还会买吗？有一个“不”，就别用补仓摊低成本。",
+            "给热点试错设“娱乐仓”上限：雪人集团投入 10.8 万（占初始资金 10.8%）、2 天亏 -3,940；这类仓位别超过 5%，并在买入当天写好止损条件。",
+        ],
+        "table_extra": "另一面：比尔·米勒（逆势加仓）",
+        "table_rx": "先写买入逻辑和卖出条件，再谈补仓摊薄。",
+    },
+    "B": {
+        "initials": "CW",
+        "title": "高信念成长信徒",
+        "mirror": "凯西·伍德（木头姐）",
+        "mirror_sub": "ARK Invest · 高信念成长股 · 敢在回撤里扛",
+        "tags": ["换手 0.89x", "锚定/补仓 52.0", "中际旭创 -3.35 万"],
+        "quote": "风格签名：盯住五年后的创新，愿意为信念承受回撤。",
+        "extra": "另一面镜子：比尔·阿克曼——集中持仓、敢重仓，但会公开认错并砍仓。",
+        "like": [
+            "重仓高信念成长股：中际旭创（AI 光模块）、兆易创新、科大讯飞、富瀚微、蓝思科技，同时用银行股压舱。",
+            "中际旭创拿 26 天、投入 13.35 万，亏 -33,462，是最大单笔亏损；锚定/补仓 52.0，跌了更想“等回本”。",
+            "23 笔里 21 笔带着情绪自评：12 笔“煎熬、自我怀疑”、9 笔“从恐慌到释然”——高信念和高波动同在。",
+        ],
+        "gap": "木头姐赌的是“五年后的创新”，有公开的研究框架；B 有时赌的是“它会涨回来”（处置效应：盈利卖得早、亏损拿得久）。ARK 分散在几十只创新股，B 更集中。",
+        "rx": [
+            "把“信念”改写成“可证伪的论点”：每只重仓股写 2 个验证指标（订单 / 毛利率 / 行业数据）+ 1 个反证信号；逻辑破了就减仓，这不叫背叛信仰。",
+            "给补仓设 24 小时冷静期 + 单票上限：锚定 52.0，别让“摊低成本”变成条件反射；跌得越深，越先问“逻辑变了吗”。",
+            "把“煎熬”当风控信号：如果一只票让你睡不好，先减到能睡着的仓位；同时警惕“从恐慌到释然”变成死扛的自我感动。",
+        ],
+        "table_extra": "另一面：比尔·阿克曼（集中+认错）",
+        "table_rx": "把信念写成验证指标 + 反证信号，补仓先冷静 24 小时。",
+    },
+    "C": {
+        "initials": "JL",
+        "title": "有量化手速的手感派",
+        "mirror": "杰西·利弗莫尔",
+        "mirror_sub": "短线投机之王 · 追动量 · 大起大落",
+        "tags": ["换手 13.76x", "107 笔", "熟悉偏差 100"],
+        "quote": "“华尔街没有新鲜事，因为投机像山岳一样古老。”——利弗莫尔",
+        "extra": "机构对照：文艺复兴科技（西蒙斯）——同样高频，但人家靠模型、纪律和风控赢。",
+        "like": [
+            "107 笔（占全组 63.7%）、换手 13.76x 全组最高；追涨/FOMO 56.1、熟悉偏差 100。",
+            "1—4 天快进快出：紫竹高科、中煤能源、恩捷股份、粤桂股份……专挑当时最热的题材。",
+            "敢重仓、敢追强势股，和利弗莫尔一样是典型的动量选手；紫竹高科一笔 -40,622、一笔 +26,568。",
+        ],
+        "gap": "利弗莫尔有“试仓—加仓—止损”的纪律，最终仍因仓位和情绪四起四落；C 的 107 笔里 98 笔情绪字段是“未逐笔记录”，连复盘都缺一块。有量化的手速，还没有量化的系统。",
+        "rx": [
+            "先做“记录员”再谈量化：每笔补上“买入理由 / 卖出条件 / 当时情绪”，把 98/107 的空白填上，再谈优化策略。",
+            "给账户装“熔断器”：设单日亏损上限（例如 -1.5%）和单周上限（例如 -4%），触发就强制空仓一天——利弗莫尔的教训是“先活下来”。",
+            "给熟票设冷却期：清仓后 3 个交易日内不回购，把“熟悉偏差 100”改成观察池；再做一次“降频实验”：最近 20 笔里如果只做 5 笔，结果会怎样？",
+        ],
+        "table_extra": "机构对照：文艺复兴（量化）",
+        "table_rx": "补齐情绪记录，设亏损上限，熟票冷却 3 天。",
+    },
+}
+
 st.set_page_config(page_title="四账户行为显微镜 🧪", page_icon="🧪", layout="wide", initial_sidebar_state="expanded")
 
 st.markdown("""
@@ -67,6 +160,29 @@ st.markdown("""
 .receipt-total {display: flex; justify-content: space-between; padding-top: 10px; font-size: 1.10rem; font-weight: 900; color: #B91C1C;}
 .receipt-foot {margin-top: 8px; color: #475569; font-size: 0.80rem; text-align: center;}
 .legend-chip {display: inline-block; padding: 5px 10px; border-radius: 999px; margin: 0 6px 6px 0; font-size: 0.80rem; background: #fff; border: 1px solid #E2E8F0;}
+.hall-hero {background: linear-gradient(135deg, #1E1B4B 0%, #6D28D9 55%, #C2410C 100%); color: #fff; border-radius: 22px; padding: 22px 26px; box-shadow: 0 10px 26px rgba(30,27,75,0.22);}
+.hall-hero-title {font-size: 1.55rem; font-weight: 900; line-height: 1.3;}
+.hall-hero-sub {font-size: 0.88rem; opacity: 0.92; margin-top: 6px; line-height: 1.6;}
+.hall-card {background: #fff; border-radius: 20px; padding: 18px 20px 16px 22px; border: 1px solid #E5E7EB; box-shadow: 0 8px 22px rgba(15,23,42,0.07); position: relative; overflow: hidden; min-height: 840px;}
+.hall-card::before {content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c);}
+.hall-top {display: flex; align-items: center; gap: 12px;}
+.hall-badge {width: 54px; height: 54px; border-radius: 17px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; font-size: 1.02rem; flex-shrink: 0; letter-spacing: -0.02em; box-shadow: 0 4px 10px rgba(15,23,42,0.16);}
+.hall-persona {font-size: 0.72rem; color: #64748B; font-weight: 700;}
+.hall-title {font-size: 1.12rem; font-weight: 900; color: #0F172A; line-height: 1.25;}
+.hall-tags {margin-top: 10px;}
+.hall-mirror {margin-top: 6px; background: var(--bg); border-radius: 14px; padding: 10px 12px;}
+.hall-mirror-label {font-size: 0.64rem; color: #64748B; font-weight: 800; letter-spacing: 0.06em;}
+.hall-mirror-name {font-size: 1.04rem; font-weight: 900; color: #0F172A; line-height: 1.3;}
+.hall-mirror-sub {font-size: 0.72rem; color: #475569; margin-top: 2px;}
+.hall-extra {font-size: 0.74rem; color: #475569; margin-top: 7px; line-height: 1.5;}
+.hall-quote {font-size: 0.79rem; color: #475569; font-style: italic; margin: 9px 0 2px 0; line-height: 1.55;}
+.hall-sec {font-size: 0.78rem; font-weight: 900; color: #163A5F; margin-top: 10px; letter-spacing: 0.02em;}
+.hall-list {margin: 4px 0 0 0; padding-left: 18px; font-size: 0.80rem; color: #334155; line-height: 1.55;}
+.hall-list li {margin-bottom: 3px;}
+.hall-gap {background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 8px 10px; font-size: 0.77rem; color: #475569; line-height: 1.55; margin-top: 6px;}
+.hall-rx {margin-top: 4px;}
+.hall-rx-item {display: flex; gap: 7px; font-size: 0.79rem; color: #334155; line-height: 1.55; margin-top: 5px;}
+.hall-rx-num {font-weight: 900; color: var(--c); flex-shrink: 0;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -125,13 +241,48 @@ def verdict_card(emoji, title, text, color):
     """
 
 
+def hall_card(acc):
+    h = HALL[acc]
+    p = PERSONA[acc]
+    tags = "".join(f'<span class="chip">{html.escape(t)}</span>' for t in h["tags"])
+    likes = "".join(f"<li>{html.escape(x)}</li>" for x in h["like"])
+    rx = "".join(
+        f'<div class="hall-rx-item"><span class="hall-rx-num">{i + 1}</span><span>{html.escape(x)}</span></div>'
+        for i, x in enumerate(h["rx"])
+    )
+    return f"""
+    <div class="hall-card" style="--c:{p['color']};--bg:{p['bg']};">
+      <div class="hall-top">
+        <div class="hall-badge" style="background:{p['color']};">{html.escape(h['initials'])}</div>
+        <div>
+          <div class="hall-persona">{p['emoji']} 账户 {acc} · {html.escape(p['name'])}</div>
+          <div class="hall-title">{html.escape(h['title'])}</div>
+        </div>
+      </div>
+      <div class="hall-tags">{tags}</div>
+      <div class="hall-mirror">
+        <div class="hall-mirror-label">名人镜像</div>
+        <div class="hall-mirror-name">{html.escape(h['mirror'])}</div>
+        <div class="hall-mirror-sub">{html.escape(h['mirror_sub'])}</div>
+      </div>
+      <div class="hall-extra">{html.escape(h['extra'])}</div>
+      <div class="hall-quote">{html.escape(h['quote'])}</div>
+      <div class="hall-sec">🔍 像在哪</div>
+      <ul class="hall-list">{likes}</ul>
+      <div class="hall-gap"><b>⚠️ 不像在哪：</b>{html.escape(h['gap'])}</div>
+      <div class="hall-sec">💊 给你的投资处方</div>
+      <div class="hall-rx">{rx}</div>
+    </div>
+    """
+
+
 # ---------------- Sidebar ----------------
 with st.sidebar:
     st.markdown("## 🧪 四账户行为显微镜")
     st.caption("行为金融学 · 炒股大赛小组项目")
     st.markdown("---")
     st.markdown("### 🎮 怎么玩")
-    st.markdown("- 顶部胶囊选 **全部 / A / B / C / D**，下面卡片和图表会跟着高亮或过滤\n- 5 个 tab 随便点：总览、行为指纹、情绪 K 线、行为税单、四账户对比\n- 行为税单可以勾选/取消场景，看“如果重来”")
+    st.markdown("- 顶部胶囊选 **全部 / A / B / C / D**，下面卡片和图表会跟着高亮或过滤\n- 6 个 tab 随便点：总览、行为指纹、情绪 K 线、行为税单、四账户对比、投资名人堂\n- 行为税单可以勾选/取消场景，看“如果重来”；投资名人堂看四个账户像哪位投资名人、各自该改什么")
     st.markdown("---")
     st.markdown("### 📦 数据")
     st.markdown("- **168** 笔交易 · **36** 个持仓 · **4** 个账户\n- 各 100 万，合计 400 万\n- 行情：腾讯证券前复权日线 2026-07-01 至 12-04\n- 基准：沪深300 / 上证指数")
@@ -156,7 +307,7 @@ if selected is None:
 st.caption("点上面的胶囊，下面的账户卡片、柱状图和对比表会跟着高亮/过滤。")
 st.caption("人格标签是组内玩笑式总结，不是诊断；分数只用于组内对比。")
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["🏠 总览", "🧬 行为指纹", "📈 情绪 K 线", "🧾 行为税单", "🏆 四账户对比"])
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(["🏠 总览", "🧬 行为指纹", "📈 情绪 K 线", "🧾 行为税单", "🏆 四账户对比", "🌟 投资名人堂"])
 
 # =========================================================
 # Tab 1 总览
@@ -508,5 +659,98 @@ with tab5:
     with c3:
         st.markdown(verdict_card("📊", "小组 vs 基准", "小组 -3.10%，沪深300 -11.18%：跑赢基准 +8.08pct；但四账户内部差异远大于基准差异。", "#1F4E78"), unsafe_allow_html=True)
 
+# =========================================================
+# Tab 6 投资名人堂
+# =========================================================
+with tab6:
+    st.markdown("""
+    <div class="hall-hero">
+      <div class="hall-hero-title">🌟 投资名人堂：如果四个账户去参加 MBTI，会被认成谁？</div>
+      <div class="hall-hero-sub">就像 MBTI 会给你匹配“同类型名人”，我们按行为风格给 4 个账户各找了一面名人镜子：比的是“怎么买、怎么拿、怎么卖”，不是谁赚得多，也不是谁更聪明。</div>
+    </div>
+    """, unsafe_allow_html=True)
+    st.caption("仅针对本小组 4 个账户 · 名人是行为风格的类比，不代表能力或收益对等，也不表示任何名人认可；处方是课程讨论，不构成投资建议。")
+
+    st.markdown('<div class="section-title">🎭 四账户的名人镜像</div>', unsafe_allow_html=True)
+    row1 = st.columns(2, gap="medium")
+    row2 = st.columns(2, gap="medium")
+    for col, acc in zip([row1[0], row1[1], row2[0], row2[1]], A.ACCOUNTS):
+        with col:
+            st.markdown(hall_card(acc), unsafe_allow_html=True)
+
+    st.markdown('<div class="section-title">🗺️ 气质地图：四种风格落在哪一格？</div>', unsafe_allow_html=True)
+    short_mirror = {"A": "彼得·林奇", "B": "木头姐", "C": "利弗莫尔", "D": "巴菲特×芒格"}
+    map_rows = []
+    for acc in A.ACCOUNTS:
+        map_rows.append({
+            "账户": f"账户 {acc}",
+            "换手率": float(turnover[acc]),
+            "稳健偏好": float(scores_idx.loc[acc, "心理账户/稳健偏好"]),
+            "交易笔数": int(compare_accts.loc[acc, "交易笔数"]),
+            "名人镜像": HALL[acc]["mirror"],
+            "人格": PERSONA[acc]["name"],
+            "收益率": float(compare_accts.loc[acc, "总收益率"]),
+            "短标签": f"{acc} · {short_mirror[acc]}",
+        })
+    map_df = pd.DataFrame(map_rows)
+    fig_map = px.scatter(
+        map_df, x="换手率", y="稳健偏好", size="交易笔数", color="账户",
+        color_discrete_map={f"账户 {k}": v for k, v in ACC_COLORS.items()},
+        text="短标签", hover_name="人格", size_max=58, log_x=True,
+        hover_data={"账户": False, "短标签": False, "名人镜像": True, "换手率": ":.2f", "稳健偏好": ":.1f", "交易笔数": True, "收益率": ":+.2%"},
+    )
+    fig_map.update_traces(textposition="top center", textfont=dict(size=13, color="#0F172A"))
+    fig_map.add_hline(y=50, line_dash="dot", line_color="#CBD5E1")
+    fig_map.update_xaxes(
+        title="换手率（倍，对数刻度）→ 交易越频繁",
+        tickvals=[0.2, 0.5, 1, 2, 5, 10, 20],
+        ticktext=["0.2x", "0.5x", "1x", "2x", "5x", "10x", "20x"],
+    )
+    fig_map.update_yaxes(title_text="", range=[-8, 122])
+    for x, y, txt, xa in [
+        (0.015, 0.985, "低换手 · 稳健派", "left"),
+        (0.985, 0.985, "高换手 · 稳健派", "right"),
+        (0.015, 0.015, "低换手 · 进攻/信念派", "left"),
+        (0.985, 0.015, "高换手 · 进攻派", "right"),
+    ]:
+        fig_map.add_annotation(x=x, y=y, xref="paper", yref="paper", text=txt, showarrow=False,
+                               xanchor=xa, yanchor="top" if y > 0.5 else "bottom",
+                               font=dict(size=11, color="#94A3B8"))
+    fig_map.update_layout(
+        height=490, legend=dict(orientation="h", y=1.12, x=0.5, xanchor="center", title=""),
+        margin=dict(l=55, r=25, t=55, b=15),
+        font=dict(family="Microsoft YaHei, SimHei, sans-serif"),
+    )
+    st.plotly_chart(fig_map, width="stretch")
+    st.caption("横轴 = 实际换手率（对数刻度）；纵轴 = 自建“稳健偏好”分；气泡大小 = 交易笔数。名人是贴在气泡上的风格标签，不是坐标上的真实人物。")
+
+    st.markdown('<div class="section-title">📋 名人堂速查表</div>', unsafe_allow_html=True)
+    hall_table = pd.DataFrame([
+        {
+            "账户与人格": f"{PERSONA[a]['emoji']} {a} · {PERSONA[a]['name']}",
+            "名人镜像": HALL[a]["mirror"],
+            "一句话处方": HALL[a]["table_rx"],
+        }
+        for a in A.ACCOUNTS
+    ])
+    st.dataframe(
+        hall_table, hide_index=True, width="stretch",
+        column_config={
+            "账户与人格": st.column_config.TextColumn("账户与人格", width="medium"),
+            "名人镜像": st.column_config.TextColumn("名人镜像", width="medium"),
+            "一句话处方": st.column_config.TextColumn("一句话处方", width="large"),
+        },
+    )
+
+    with st.expander("名人是怎么匹配的？（点击展开）"):
+        st.markdown("""
+- **按行为模式匹配，不按收益率匹配。** D 赚钱不等于 D 是巴菲特，C 亏钱也不等于 C 是利弗莫尔；我们看的是换手、持有期、补仓习惯、追涨倾向、选股域（消费白马 / 科技成长 / 题材小盘 / 银行家电）。
+- **D → 巴菲特 × 芒格**：低换手、只碰能力圈内的大蓝筹、拿得住——但卖出理由里还残留“GPT 说”“明天可能跌”，所以是“迷你版”。
+- **A → 彼得·林奇**：从生活里挑熟悉的白马（茅台、格力、云南白药、中国银行、比亚迪）；但林奇长期持有赢家，A 会 7 天卖掉茅台、越跌越补比亚迪——所以附赠“比尔·米勒”这面提醒镜。
+- **B → 凯西·伍德（木头姐）**：重仓高信念成长股（AI、光模块、芯片），愿意在回撤里扛；但木头姐有“五年创新”的研究框架，B 的“等回本”更多是锚定——附赠“比尔·阿克曼”这面镜子：集中可以，但要敢认错。
+- **C → 杰西·利弗莫尔 + 文艺复兴（对照）**：107 笔、换手 13.76x、追热点、快进快出，像利弗莫尔式的动量选手；但文艺复兴靠模型、纪律和风控，C 目前有量化的手速，还没有量化的系统。
+- **数据边界**：C 为可见流水补录（部分情绪为“未逐笔记录”），D 仅 7 笔交易且部分期末浮盈原表未填；名言为流传版本或风格意译；所有处方仅用于行为金融学课程讨论。
+        """)
+
 st.markdown("---")
-st.caption("数据来源：四账户持仓生命周期.xlsx ｜ 行情：腾讯证券前复权日线 ｜ 行为分数与反事实为课程展示用的探索性指标。")
+st.caption("数据来源：四账户持仓生命周期.xlsx ｜ 行情：腾讯证券前复权日线 ｜ 行为分数、名人镜像与反事实为课程展示用的探索性指标。")
