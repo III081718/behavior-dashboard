@@ -191,44 +191,163 @@ def benchmark_returns(prices):
     return out
 
 
-def counterfactual_scenarios(prices):
-    """账户 A 的四个事后反事实场景（未扣费，仅用于行为讨论）"""
-    def close_on(code, date):
-        p = prices[(prices["code"] == code) & (prices["date"] <= pd.Timestamp(date))].sort_values("date")
-        return float(p.iloc[-1]["close"]) if len(p) else None
+def _close_on(prices, code, date="2026-12-04"):
+    p = prices[(prices["code"] == code) & (prices["date"] <= pd.Timestamp(date))].sort_values("date")
+    return float(p.iloc[-1]["close"]) if len(p) else None
 
-    moutai_close = close_on("600519", "2026-10-16")
-    gree_close = close_on("000651", "2026-12-04")
-    moutai_txt = f"{moutai_close:.2f}" if moutai_close else "N/A"
-    gree_txt = f"{gree_close:.2f}" if gree_close else "N/A"
 
-    moutai_actual = 100 * 1233.42 + 200 * 1236.46
-    moutai_hold = 300 * moutai_close if moutai_close else None
-    moutai_delta = (moutai_hold - moutai_actual) if moutai_hold else 0.0
+def _position_pnl(positions, pid):
+    """持仓生命周期中的总盈亏/已实现盈亏（缺失则退回已实现）"""
+    if positions is None:
+        return 0.0
+    row = positions[positions["持仓ID"] == pid]
+    if row.empty:
+        return 0.0
+    v = pd.to_numeric(row.iloc[0].get("总盈亏(元)"), errors="coerce")
+    if pd.isna(v):
+        v = pd.to_numeric(row.iloc[0].get("已实现盈亏(元)"), errors="coerce")
+    return float(v) if pd.notna(v) else 0.0
 
-    gree_actual = 2000 * 40.47
-    gree_hold = 2000 * gree_close if gree_close else None
-    gree_delta = (gree_hold - gree_actual) if gree_hold else 0.0
 
-    return [
+def _hold_delta(trades, prices, pid, date="2026-12-04"):
+    """把该持仓的实际卖出改为持有到 date 收盘的差额（正=持有更好）"""
+    if trades is None:
+        return 0.0
+    sub = trades[(trades["持仓ID"] == pid) & (trades["方向"] == "卖出")]
+    if sub.empty:
+        return 0.0
+    cl = _close_on(prices, str(sub.iloc[0]["代码"]), date)
+    if cl is None:
+        return 0.0
+    return float(sum(r["数量(股)"] * (cl - r["价格(元)"]) for _, r in sub.iterrows()))
+
+
+def counterfactual_scenarios(prices, account="A", trades=None, positions=None):
+    """各账户的事后反事实场景（未扣费，仅用于行为讨论）。A 保留原有 4 个场景。"""
+    if account == "A":
+        moutai_close = _close_on(prices, "600519", "2026-10-16")
+        gree_close = _close_on(prices, "000651", "2026-12-04")
+        moutai_txt = f"{moutai_close:.2f}" if moutai_close else "N/A"
+        gree_txt = f"{gree_close:.2f}" if gree_close else "N/A"
+
+        moutai_actual = 100 * 1233.42 + 200 * 1236.46
+        moutai_hold = 300 * moutai_close if moutai_close else None
+        moutai_delta = (moutai_hold - moutai_actual) if moutai_hold else 0.0
+
+        gree_actual = 2000 * 40.47
+        gree_hold = 2000 * gree_close if gree_close else None
+        gree_delta = (gree_hold - gree_actual) if gree_hold else 0.0
+
+        return [
+            {
+                "name": "不买雪人集团",
+                "delta": 3940.0,
+                "desc": "11/11 买 7,000 股、11/13 清仓，实际亏约 3,940；不买则少亏 3,940。",
+            },
+            {
+                "name": "不补比亚迪",
+                "delta": 3081.0,
+                "desc": "11/11 补 1,700 股、11/16 清 2,000 股；不补、11/16 只卖剩余 300 股，少亏约 3,081。",
+            },
+            {
+                "name": "不恐慌卖茅台",
+                "delta": round(float(moutai_delta), 0),
+                "desc": f"9/29 以 1233/1236 卖出 300 股；若持有到 10/16 收盘 {moutai_txt}，差额约 +{moutai_delta:,.0f}（事后反事实）。",
+            },
+            {
+                "name": "不提前卖格力",
+                "delta": round(float(gree_delta), 0),
+                "desc": f"11/18 以 40.47 卖 2,000 股；若持有到 12/4 收盘 {gree_txt}，差额约 +{gree_delta:,.0f}。",
+            },
+        ]
+
+    if account == "B":
+        zj = -_position_pnl(positions, "B-300308-20261016")
+        zy = -_position_pnl(positions, "B-603986-20261016")
+        fh = _hold_delta(trades, prices, "B-300613-20261009")
+        kd = _hold_delta(trades, prices, "B-002230-20261009")
+        return [
+            {
+                "name": "不追高中际旭创",
+                "delta": round(zj, 0),
+                "desc": f"10/16 以均价 667.25 买 200 股；11/10—11/11 以均价 499.94 清仓，实际亏 {zj:,.0f}。不追高则少亏 {zj:,.0f}（事后视角）。",
+            },
+            {
+                "name": "不追高兆易创新",
+                "delta": round(zy, 0),
+                "desc": f"10/16 以均价 287.43 买 200 股；11/10—11/11 以均价 251.77 清仓，实际亏 {zy:,.0f}。",
+            },
+            {
+                "name": "不提前卖富瀚微",
+                "delta": round(fh, 0),
+                "desc": f"11/11、11/20 以均价 74.80 卖 1,100 股（实际赚 3,654）；若持有到 12/4 收盘 84.88，可多赚 {fh:,.0f}。",
+            },
+            {
+                "name": "不恐慌卖科大讯飞",
+                "delta": round(kd, 0),
+                "desc": f"11/20 以 34.79 卖 1,000 股；若持有到 12/4 收盘 36.39，可多赚 {kd:,.0f}。",
+            },
+        ]
+
+    if account == "C":
+        zz2 = -_position_pnl(positions, "C-002058-20261019")
+        zm = -_position_pnl(positions, "C-601898-20261028")
+        lp = -_position_pnl(positions, "C-300530-20261012")
+        jl = -_position_pnl(positions, "C-000711-20261203")
+        return [
+            {
+                "name": "不追高紫竹高科（第二轮）",
+                "delta": round(zz2, 0),
+                "desc": f"10/19 起再次买入 45,200 股，11/4 清仓，实际亏 {zz2:,.0f}；第一轮 10/14—10/16 曾赚 26,568。",
+            },
+            {
+                "name": "不买中煤能源",
+                "delta": round(zm, 0),
+                "desc": f"10/28 起分三笔买 37,600 股，均价约 13.74；11/11 以均价约 13.15 清仓，实际亏 {zm:,.0f}。",
+            },
+            {
+                "name": "不追高领湃科技",
+                "delta": round(lp, 0),
+                "desc": f"10/12 买 12,200 股，10/16 清仓，实际亏 {lp:,.0f}。",
+            },
+            {
+                "name": "不买京蓝科技",
+                "delta": round(jl, 0),
+                "desc": f"12/3 买 32,600 股，12/4 卖出，隔日亏 {jl:,.0f}。",
+            },
+        ]
+
+    return []
+
+
+def d_tax_bill(trades, positions, prices):
+    """账户 D 的行为税单：主场景（不追高长电科技）+ 互斥替代方案 + 一笔做对的减仓。"""
+    changdian_avoid = -_position_pnl(positions, "D-600584-20261023")
+    changdian_hold = _hold_delta(trades, prices, "D-600584-20261023")
+    boc_hold = _hold_delta(trades, prices, "D-601988-20260923")
+    close_cd = _close_on(prices, "600584", "2026-12-04")
+    close_cd_txt = f"{close_cd:.2f}" if close_cd is not None else "N/A"
+    options = [
         {
-            "name": "不买雪人集团",
-            "delta": 3940.0,
-            "desc": "11/11 买 7,000 股、11/13 清仓，实际亏约 3,940；不买则少亏 3,940。",
+            "name": "不买长电科技",
+            "delta": round(changdian_avoid, 0),
+            "desc": f"10/23 以 57.30 买 200 股长电科技，11/5 以 52.92 卖出，实际亏 {changdian_avoid:,.0f}。10 月当时手里都是稳健股，只想参与一下科技股上涨——不追高就少亏 {changdian_avoid:,.0f}。",
         },
         {
-            "name": "不补比亚迪",
-            "delta": 3081.0,
-            "desc": "11/11 补 1,700 股、11/16 清 2,000 股；不补、11/16 只卖剩余 300 股，少亏约 3,081。",
+            "name": "不卖长电科技（持有到 12/4）",
+            "delta": round(changdian_hold, 0),
+            "desc": f"11/5 不恐慌卖出，200 股持有到 12/4 收盘 {close_cd_txt}，可多 {changdian_hold:,.0f}；这是事后视角，且与“不买长电科技”互斥，只能二选一。",
         },
         {
-            "name": "不恐慌卖茅台",
-            "delta": round(float(moutai_delta), 0),
-            "desc": f"9/29 以 1233/1236 卖出 300 股；若持有到 10/16 收盘 {moutai_txt}，差额约 +{moutai_delta:,.0f}（事后反事实）。",
-        },
-        {
-            "name": "不提前卖格力",
-            "delta": round(float(gree_delta), 0),
-            "desc": f"11/18 以 40.47 卖 2,000 股；若持有到 12/4 收盘 {gree_txt}，差额约 +{gree_delta:,.0f}。",
+            "name": "实际：买了又卖",
+            "delta": 0.0,
+            "desc": f"实际 10/23 买入、11/5 卖出长电科技，亏 {changdian_avoid:,.0f}；作为基准，不产生行为税。",
         },
     ]
+    did_right = {
+        "name": "11 月减仓中国银行 6,000 股",
+        "delta": round(-boc_hold, 0),
+        "desc": f"11 月分三次卖出中国银行 6,000 股，均价约 7.46；若持有到 12/4 收盘 7.18，会少 {-boc_hold:,.0f} 元——实际减仓多保住约 {-boc_hold:,.0f} 元。这笔做对了，不是行为税。",
+    }
+    return {"options": options, "did_right": did_right}
+

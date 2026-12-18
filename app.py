@@ -541,22 +541,52 @@ with tab3:
 # =========================================================
 with tab4:
     st.markdown('<div class="section-title">🧾 行为税单：给偏差标个价</div>', unsafe_allow_html=True)
-    st.caption("以账户 A 为例。事后视角，不是当时可预见；未扣费；仅用于行为讨论。")
-    actual_final = float(compare_accts.loc["A", "期末资产(元)"])
-    scenarios = A.counterfactual_scenarios(prices)
-
-    cols = st.columns(4)
+    st.caption("事后视角、不是当时可预见；未扣费；仅用于行为讨论。选一个账户，看哪些交易如果重来会更好。")
+    cf_default = selected if selected in A.ACCOUNTS else "A"
+    cf_acc = st.pills("选一个账户生成税单", A.ACCOUNTS, default=cf_default, selection_mode="single", key="cf_account")
+    if cf_acc is None:
+        cf_acc = "A"
+    actual_final = float(compare_accts.loc[cf_acc, "期末资产(元)"])
+    cf_persona = PERSONA[cf_acc]
     selected_cf = []
-    for i, (col, s) in enumerate(zip(cols, scenarios)):
-        with col:
-            on = st.checkbox(f"{s['name']}", value=True, key=f"cf_{i}")
-            st.caption(f"{s['delta']:+,.0f} 元")
-            if on:
-                selected_cf.append(s)
+    d_bill = None
+
+    if cf_acc == "D":
+        d_bill = A.d_tax_bill(trades, positions, prices)
+        options = d_bill["options"]
+        labels = [
+            f"{o['name']}（{o['delta']:+,.0f} 元）" if o["delta"] else f"{o['name']}（基准，0 元）"
+            for o in options
+        ]
+        st.markdown(f"""
+        <div class="mini-card" style="border-left:5px solid {cf_persona['color']}; background:{cf_persona['bg']};">
+          <div style="font-weight:800; color:#0F172A;">🧠 D 的补充 · 10 月买长电科技之前</div>
+          <div style="font-size:0.84rem; color:#475569; line-height:1.6; margin-top:4px;">
+          “我的 AI 辅助选股主要从公司基本面和新闻公告出发，目标是长期价值增长，不太盯盘，也不想追热门股；财报季报前 AI 会建议等公告出来再买。10 月买长电科技之前，我买的都是很稳健的股票，就想参与一下科技股的上涨——现在看还是追高了。比起成长股暴涨，我还是更喜欢长期持有稳定增长的股票。”
+          </div>
+        </div>
+        """, unsafe_allow_html=True)
+        choice = st.radio(
+            "长电科技：两种“如果重来”互斥，选一种看看（不能相加）",
+            labels, index=0, horizontal=True, key="cf_d_choice",
+        )
+        chosen = options[labels.index(choice)]
+        scenarios = options
+        if chosen["delta"] != 0:
+            selected_cf = [chosen]
+    else:
+        scenarios = A.counterfactual_scenarios(prices, account=cf_acc, trades=trades, positions=positions)
+        cols = st.columns(len(scenarios))
+        for i, (col, s) in enumerate(zip(cols, scenarios)):
+            with col:
+                on = st.checkbox(f"{s['name']}", value=True, key=f"cf_{cf_acc}_{i}")
+                st.caption(f"{s['delta']:+,.0f} 元")
+                if on:
+                    selected_cf.append(s)
 
     total_delta = sum(s["delta"] for s in selected_cf)
     m1, m2, m3 = st.columns(3)
-    m1.metric("实际期末资产（元）", f"{actual_final:,.0f}")
+    m1.metric(f"实际期末资产（{cf_acc}，元）", f"{actual_final:,.0f}")
     m2.metric("如果重来（元）", f"{actual_final + total_delta:,.0f}")
     m3.metric("行为税合计（元）", f"{total_delta:+,.0f}", delta_color="inverse")
 
@@ -570,14 +600,14 @@ with tab4:
             st.markdown(f"""
             <div class="receipt">
               <div class="receipt-title">🧾 行为税单</div>
-              <div class="receipt-sub">账户 A · 事后反事实 · 未扣费</div>
+              <div class="receipt-sub">账户 {cf_acc} · {html.escape(cf_persona['name'])} · 事后反事实 · 未扣费</div>
               {rows_html}
               <div class="receipt-total"><span>合计行为税</span><span>+{total_delta:,.0f}</span></div>
               <div class="receipt-foot">实际 {actual_final:,.0f} → 如果重来 {actual_final + total_delta:,.0f}</div>
             </div>
             """, unsafe_allow_html=True)
         else:
-            st.info("至少勾选一个场景，生成你的行为税单。")
+            st.info("当前选择没有可计入的行为税。换个场景，或切到 A / B / C 看看。")
     with right:
         if selected_cf:
             names = [s["name"] for s in selected_cf][::-1]
@@ -598,7 +628,30 @@ with tab4:
 
     df_cf = pd.DataFrame([{"反事实场景": s["name"], "差额(元)": s["delta"], "说明": s["desc"]} for s in scenarios])
     st.dataframe(df_cf.style.format({"差额(元)": "{:+,.0f}"}), hide_index=True, width="stretch")
-    st.warning("注意：茅台“持有到 10/16 收盘 1329”是事后选择，不是当时能预见的；它的机会成本最大（约 +2.8 万），但雪人/比亚迪补仓才是当时更典型的可避免偏差。")
+
+    if cf_acc == "A":
+        st.warning("注意：茅台“持有到 10/16 收盘 1329”是事后选择，不是当时能预见的；它的机会成本最大（约 +2.8 万），但雪人/比亚迪补仓才是当时更典型的可避免偏差。")
+    elif cf_acc == "B":
+        st.info("看 B 的税单：真正的大头是 10/16 追高中际旭创（-33,462）和兆易创新（-7,132）；中际旭创若死扛到 12/4 收盘 440 元，会再多亏约 11,988 元——11 月的卖出虽然偏晚，但比死扛好。另一类是“卖飞”赢家：富瀚微提前卖少赚约 1.2 万。")
+    elif cf_acc == "C":
+        st.warning("注意：C 为可见流水补录、部分持仓待核，未计费用；东山精密、恩捷股份等待核/未平仓持仓不纳入税单。从 12/4 收盘价看，C 的若干卖出反而避免了更大亏损（如领湃科技、慈文传媒、紫竹高科第一轮），税单主要来自追高买入。")
+    elif cf_acc == "D":
+        did_right = d_bill["did_right"]
+        c1, c2 = st.columns(2)
+        with c1:
+            st.markdown(f"""
+            <div class="mini-card" style="border-left:5px solid #16A34A; background:#F0FDF4;">
+              <div style="font-weight:800; color:#0F172A;">✅ 有一笔做对了（不是行为税）</div>
+              <div style="font-size:0.84rem; color:#475569; line-height:1.6; margin-top:4px;">{html.escape(did_right['desc'])}</div>
+            </div>
+            """, unsafe_allow_html=True)
+        with c2:
+            st.markdown(f"""
+            <div class="mini-card" style="border-left:5px solid #94A3B8; background:#F8FAFC;">
+              <div style="font-weight:800; color:#0F172A;">💡 D 的税单为什么这么小？</div>
+              <div style="font-size:0.84rem; color:#475569; line-height:1.6; margin-top:4px;">7 笔交易、换手 0.23x：行为税只有 {d_bill['options'][0]['delta']:,.0f} 元。真正的代价是机会成本——只碰 3 只股票、美的 400 股只是试仓、没买到成长股；这些不在税单里。</div>
+            </div>
+            """, unsafe_allow_html=True)
 
 # =========================================================
 # Tab 5 四账户对比
